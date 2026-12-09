@@ -238,6 +238,12 @@ section {
     font-size: 16px;
 }
 
+.contact-form button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
 .form-status {
     text-align: center;
     margin-top: 18px;
@@ -772,7 +778,7 @@ contactForm.addEventListener("submit", async function(event) {
     try {
         await fetch(CONTACT_API_URL, {
             method: "POST",
-            mode: "cors",
+            mode: "no-cors",
             headers: {
                 "Content-Type": "text/plain;charset=utf-8"
             },
@@ -781,8 +787,8 @@ contactForm.addEventListener("submit", async function(event) {
 
         formStatus.textContent =
             currentLanguage === "en"
-            ? "Request sent. Please check your email and Telegram to confirm delivery."
-            : "ጥያቄው ተልኳል። መድረሱን ለማረጋገጥ ኢሜይልዎን እና Telegram ይመልከቱ።";
+            ? "Request submitted. Delivery is not yet verified."
+            : "ጥያቄው ተልኳል። መድረሱ ግን ገና አልተረጋገጠም።";
 
         contactForm.reset();
 
@@ -790,7 +796,7 @@ contactForm.addEventListener("submit", async function(event) {
         formStatus.textContent =
             currentLanguage === "en"
             ? "Could not send the message. Please try again."
-            : "መልዕክቱን መላክ አልተቻለም። እንደገና ይሞክሩ።";
+            : "መልዕክቱን መላክ አልተቻለም።";
 
     } finally {
         sendButton.disabled = false;
@@ -801,4 +807,4 @@ contactForm.addEventListener("submit", async function(event) {
 </script>
 
 </body>
-</html>
+            </html>
