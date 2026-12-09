@@ -66,14 +66,25 @@ nav a:hover {
     color: #00d9ff;
 }
 
-.lang-btn {
+.lang-btn,
+.primary-btn,
+.contact-form button {
     background: linear-gradient(90deg, #007bff, #8a2be2);
     border: none;
     color: white;
-    padding: 9px 15px;
-    border-radius: 20px;
+    padding: 11px 20px;
+    border-radius: 25px;
     cursor: pointer;
     font-weight: bold;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.lang-btn:hover,
+.primary-btn:hover,
+.contact-form button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 22px rgba(0, 180, 255, .4);
 }
 
 section {
@@ -110,22 +121,11 @@ section {
 .hero p {
     color: #b8c5dc;
     max-width: 650px;
-    margin-bottom: 22px;
+    margin: 0 auto 22px;
 }
 
 .primary-btn {
     display: inline-block;
-    background: linear-gradient(90deg, #007bff, #8a2be2);
-    color: white;
-    padding: 12px 25px;
-    border-radius: 30px;
-    text-decoration: none;
-    transition: .3s;
-}
-
-.primary-btn:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 0 25px rgba(0,180,255,.5);
 }
 
 .section-title {
@@ -152,38 +152,20 @@ section {
     border: 1px solid rgba(0,200,255,.2);
     border-radius: 16px;
     padding: 25px;
-    transition: .3s;
-}
-.card {
     transform-style: preserve-3d;
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    transition: transform .4s ease, box-shadow .4s ease;
 }
 
 .card:hover {
-    transform: perspective(1000px) rotateX(5deg) rotateY(-5deg) translateY(-8px);
+    transform: perspective(1000px) rotateX(5deg)
+               rotateY(-5deg) translateY(-8px);
     border-color: #00d9ff;
-    box-shadow: 0 15px 35px rgba(0, 191, 255, 0.3);
-}
-.card:hover {
-    transform: perspective(1000px) rotateX(5deg) rotateY(-5deg) translateY(-8px);
-    border-color: #00d9ff;
-    box-shadow: 0 15px 35px rgba(0, 191, 255, 0.3);
-}
-.scroll-reveal {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
+    box-shadow: 0 15px 35px rgba(0,191,255,.3);
 }
 
-.scroll-reveal.show {
-    opacity: 1;
-    transform: translateY(0);
-}
-/* እዚህ አስገባ */
 .card h3 {
     color: #00d9ff;
     margin-bottom: 10px;
-}
 }
 
 .card p {
@@ -210,12 +192,169 @@ section {
     border-radius: 18px;
 }
 
+.contact-form {
+    max-width: 650px;
+    margin: 25px auto 0;
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    color: #8be9ff;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid rgba(0,200,255,.3);
+    border-radius: 10px;
+    outline: none;
+    background: #0c1429;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #00d9ff;
+    box-shadow: 0 0 12px rgba(0,217,255,.15);
+}
+
+.contact-form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.contact-form button {
+    width: 100%;
+    font-size: 16px;
+}
+
+.form-status {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+    color: #8be9ff;
+    overflow-wrap: anywhere;
+}
+
 footer {
     text-align: center;
     padding: 25px 15px;
     color: #8290a8;
     border-top: 1px solid rgba(0,200,255,.15);
     font-size: 13px;
+}
+
+.profile-photo {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    border: 3px solid #00bfff;
+    box-shadow: 0 0 15px #007bff,
+                0 0 35px rgba(0,191,255,.6);
+    margin: 0 auto 30px;
+    display: block;
+    transition: .4s ease;
+}
+
+.profile-photo:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 40px #00bfff;
+}
+
+.hero-badge {
+    display: inline-block;
+    margin: 12px 0 18px;
+    padding: 8px 16px;
+    border: 1px solid rgba(0,191,255,.45);
+    border-radius: 999px;
+    color: #7ddfff;
+    background: rgba(0,191,255,.08);
+    font-size: 14px;
+    letter-spacing: 1px;
+    box-shadow: 0 0 18px rgba(0,191,255,.12);
+}
+
+.digital-clock {
+    margin: 8px 0 18px;
+    color: #00d9ff;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-shadow: 0 0 12px rgba(0,217,255,.7);
+}
+
+.digital-date {
+    color: #8be9ff;
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.live-greeting {
+    color: #00d9ff;
+    font-size: 22px;
+    font-weight: bold;
+    margin: 10px 0 20px;
+}
+
+.typing-text {
+    color: #00bfff;
+    font-size: 22px;
+    font-weight: 600;
+    min-height: 35px;
+}
+
+.typing-cursor {
+    color: #a855f7;
+    animation: blink .7s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+@keyframes floatParticle {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: .3;
+    }
+    50% {
+        transform: translateY(-30px);
+        opacity: 1;
+    }
+}
+
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.scroll-reveal.show {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 @media (max-width: 650px) {
@@ -236,105 +375,13 @@ footer {
         padding: 85px 18px;
     }
 }
-    
-.profile-photo {
-    width: 200px;
-    height: 200px;
-    object-fit: cover;
-    object-position: center;
-    border-radius: 50%;
-    border: 3px solid #00bfff;
-    box-shadow:
-        0 0 15px #007bff,
-        0 0 35px rgba(0, 191, 255, 0.6);
-    margin: 0 auto 30px;
-    display: block;
-    transition: 0.4s ease;
-}
-.profile-photo:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 40px #00bfff;
-}
-
-.hero-badge {
-    display: inline-block;
-    margin: 12px 0 18px;
-    padding: 8px 16px;
-    border: 1px solid rgba(0, 191, 255, 0.45);
-    border-radius: 999px;
-    color: #7ddfff;
-    background: rgba(0, 191, 255, 0.08);
-    font-size: 14px;
-    letter-spacing: 1px;
-    box-shadow: 0 0 18px rgba(0, 191, 255, 0.12);
-.digital-clock {
-    margin: 8px 0 18px;
-    color: #00d9ff;
-    font-size: 24px;
-    font-weight: bold;
-    letter-spacing: 3px;
-    text-shadow: 0 0 12px rgba(0, 217, 255, 0.7);
-}
-.digital-date {
-    color: #8be9ff;
-    font-size: 14px;
-    letter-spacing: 2px;
-    margin-top: -10px;
-    margin-bottom: 18px;
-    text-shadow: 0 0 8px rgba(0, 217, 255, 0.5);
-}
-
-.live-greeting {
-    color: #00d9ff;
-    font-size: 22px;
-    font-weight: bold;
-    margin: 10px 0 20px;
-    text-shadow: 0 0 12px rgba(0, 217, 255, 0.7);
-}
-.typing-text {
-    color: #00bfff;
-    font-size: 22px;
-    font-weight: 600;
-    min-height: 35px;
-}
-
-.typing-cursor {
-    color: #a855f7;
-    animation: blink 0.7s infinite;
-}
-
-@keyframes blink {
-    50% {
-        opacity: 0;
-    }
-}
-
-#particles {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: -1;
-    overflow: hidden;
-}
-
-@keyframes floatParticle {
-    0%, 100% {
-        transform: translateY(0);
-        opacity: 0.3;
-    }
-    50% {
-        transform: translateY(-30px);
-        opacity: 1;
-    }
-}
 </style>
-    
 </head>
 
 <body>
+
 <div id="particles"></div>
+
 <header>
 <nav>
     <div class="logo">Mahbub MHD.</div>
@@ -347,43 +394,46 @@ footer {
         <li><a href="#contact" data-en="Contact" data-am="አግኙኝ">Contact</a></li>
     </ul>
 
-    <button class="lang-btn" id="languageButton" onclick="toggleLanguage()">አማርኛ</button>
+    <button class="lang-btn" id="languageButton"
+            onclick="toggleLanguage()">አማርኛ</button>
 </nav>
 </header>
 
 <main>
 
 <section class="hero" id="home">
+
     <img src="profile.png" alt="Mahbub MHD" class="profile-photo">
+
     <h1>
-    <span data-en="Hi, I'm" data-am="ሰላም፣ እኔ">Hi, I'm</span>
-    <span class="gradient">Mahbub MHD</span>
-</h1>
+        <span data-en="Hi, I'm" data-am="ሰላም፣ እኔ">Hi, I'm</span>
+        <span class="gradient">Mahbub MHD</span>
+    </h1>
 
-<div class="hero-badge" data-en="✦ Creative Developer" data-am="✦ የፈጠራ ዴቨሎፐር">
-    ✦ Creative Developer
+    <div class="hero-badge"
+         data-en="✦ Creative Developer"
+         data-am="✦ የፈጠራ ዴቨሎፐር">
+        ✦ Creative Developer
+    </div>
 
-<div class="digital-clock" id="digitalClock">
-    00:00:00
-</div>
-<div class="digital-date" id="digitalDate">
-    Monday, January 01, 2026
-</div>
+    <div class="digital-clock" id="digitalClock">00:00:00</div>
+    <div class="digital-date" id="digitalDate">Loading date...</div>
 
-<div class="live-greeting" id="liveGreeting">
-    Good Morning!
-</div>
-<p class="typing-text">
-    <span id="typing"></span><span class="typing-cursor">|</span>
-</p>
+    <div class="live-greeting" id="liveGreeting">Good Morning!</div>
 
-<p data-en="I am learning, building and exploring technology to turn creative ideas into useful digital projects."
-   data-am="ቴክኖሎጂን እየተማርኩ እና ሀሳቦቼን ወደ ጠቃሚ ዲጂታል ፕሮጀክቶች እየቀየርኩ ነው።">
-    I am learning, building and exploring technology to turn creative ideas into useful digital projects.
-</p>
+    <p class="typing-text">
+        <span id="typing"></span>
+        <span class="typing-cursor">|</span>
+    </p>
+
+    <p data-en="I am learning, building and exploring technology to turn creative ideas into useful digital projects."
+       data-am="ቴክኖሎጂን እየተማርኩ እና ሀሳቦቼን ወደ ጠቃሚ ዲጂታል ፕሮጀክቶች እየቀየርኩ ነው።">
+       I am learning, building and exploring technology to turn creative ideas into useful digital projects.
+    </p>
 
     <a href="#projects" class="primary-btn"
-       data-en="Explore My Projects" data-am="ፕሮጀክቶቼን ይመልከቱ">
+       data-en="Explore My Projects"
+       data-am="ፕሮጀክቶቼን ይመልከቱ">
        Explore My Projects
     </a>
 </section>
@@ -402,10 +452,12 @@ footer {
 
 <section id="skills">
     <h2 class="section-title">
-        <span data-en="My Skills & Interests" data-am="ክህሎቶቼ እና ፍላጎቶቼ">My Skills & Interests</span>
+        <span data-en="My Skills & Interests"
+              data-am="ክህሎቶቼ እና ፍላጎቶቼ">My Skills & Interests</span>
     </h2>
 
     <div class="cards">
+
         <div class="card skill">
             <h3>Web Development</h3>
             <p data-en="Learning to create modern websites."
@@ -437,6 +489,7 @@ footer {
                Learning about ideas, products and online business.
             </p>
         </div>
+
     </div>
 </section>
 
@@ -446,6 +499,7 @@ footer {
     </h2>
 
     <div class="cards">
+
         <div class="card">
             <h3>Mahbub MHD Website</h3>
             <p data-en="My personal website for sharing my profile, learning journey and digital projects."
@@ -463,19 +517,78 @@ footer {
             </p>
             <span class="project-tag">Android Project</span>
         </div>
+
     </div>
 </section>
 
 <section id="contact">
+
     <h2 class="section-title">
-        <span data-en="Contact" data-am="አግኙኝ">Contact</span>
+        <span data-en="Contact Me" data-am="አግኙኝ">Contact Me</span>
     </h2>
 
     <div class="contact-box">
-        <p data-en="Thank you for visiting my website. More contact information will be added here soon."
-           data-am="ድረ-ገጼን ስለጎበኙ አመሰግናለሁ። ተጨማሪ የመገናኛ መረጃ በቅርቡ እዚህ ይጨመራል።">
-           Thank you for visiting my website. More contact information will be added here soon.
+
+        <p data-en="Have a question or a project idea? Send me a message."
+           data-am="ጥያቄ ወይም የፕሮጀክት ሀሳብ አለዎት? መልዕክት ይላኩልኝ።">
+           Have a question or a project idea? Send me a message.
         </p>
+
+        <form class="contact-form" id="contactForm">
+
+            <div class="form-group">
+                <label for="contactName"
+                       data-en="Your Name"
+                       data-am="ስምዎ">Your Name</label>
+                <input type="text" id="contactName"
+                       name="name" required maxlength="100"
+                       placeholder="Enter your name"
+                       data-placeholder-en="Enter your name"
+                       data-placeholder-am="ስምዎን ያስገቡ">
+            </div>
+
+            <div class="form-group">
+                <label for="contactEmail"
+                       data-en="Your Email"
+                       data-am="ኢሜይልዎ">Your Email</label>
+                <input type="email" id="contactEmail"
+                       name="email" required maxlength="150"
+                       placeholder="Enter your email"
+                       data-placeholder-en="Enter your email"
+                       data-placeholder-am="ኢሜይልዎን ያስገቡ">
+            </div>
+
+            <div class="form-group">
+                <label for="contactSubject"
+                       data-en="Subject"
+                       data-am="ርዕስ">Subject</label>
+                <input type="text" id="contactSubject"
+                       name="subject" required maxlength="150"
+                       placeholder="Message subject"
+                       data-placeholder-en="Message subject"
+                       data-placeholder-am="የመልዕክቱ ርዕስ">
+            </div>
+
+            <div class="form-group">
+                <label for="contactMessage"
+                       data-en="Your Message"
+                       data-am="መልዕክትዎ">Your Message</label>
+                <textarea id="contactMessage"
+                          name="message" required maxlength="5000"
+                          placeholder="Write your message..."
+                          data-placeholder-en="Write your message..."
+                          data-placeholder-am="መልዕክትዎን እዚህ ይጻፉ..."></textarea>
+            </div>
+
+            <button type="submit" id="sendButton"
+                    data-en="Send Message"
+                    data-am="መልዕክት ላክ">
+                Send Message
+            </button>
+
+            <p class="form-status" id="formStatus" aria-live="polite"></p>
+
+        </form>
     </div>
 </section>
 
@@ -493,15 +606,20 @@ function toggleLanguage() {
 
     document.documentElement.lang = currentLanguage;
 
-    document.querySelectorAll("[data-en]").forEach(function(element) {
+    document.querySelectorAll("[data-en][data-am]").forEach(function(element) {
         element.textContent = element.getAttribute("data-" + currentLanguage);
+    });
+
+    document.querySelectorAll("[data-placeholder-en]").forEach(function(element) {
+        element.placeholder =
+            element.getAttribute("data-placeholder-" + currentLanguage);
     });
 
     document.getElementById("languageButton").textContent =
         currentLanguage === "en" ? "አማርኛ" : "English";
 }
-</script>
-<script>
+
+/* Typing animation */
 const words = [
     "Developer",
     "Entrepreneur",
@@ -518,7 +636,6 @@ function typeEffect() {
     if (!typing) return;
 
     const word = words[wordIndex];
-
     typing.textContent = word.substring(0, charIndex);
 
     if (!deleting && charIndex < word.length) {
@@ -538,7 +655,9 @@ function typeEffect() {
 }
 
 typeEffect();
-    const particleArea = document.getElementById("particles");
+
+/* Particles */
+const particleArea = document.getElementById("particles");
 
 for (let i = 0; i < 35; i++) {
     const particle = document.createElement("span");
@@ -551,10 +670,14 @@ for (let i = 0; i < 35; i++) {
     particle.style.boxShadow = "0 0 12px #00bfff";
     particle.style.left = Math.random() * 100 + "%";
     particle.style.top = Math.random() * 100 + "%";
-    particle.style.animation = `floatParticle ${5 + Math.random() * 8}s infinite ease-in-out`;
+    particle.style.animation =
+        `floatParticle ${5 + Math.random() * 8}s infinite ease-in-out`;
 
     particleArea.appendChild(particle);
-}const revealElements = document.querySelectorAll(
+}
+
+/* Scroll reveal */
+const revealElements = document.querySelectorAll(
     ".card, section h2, .about-text, .contact-box"
 );
 
@@ -562,14 +685,17 @@ const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
         if (entry.isIntersecting) {
             entry.target.classList.add("show");
+            revealObserver.unobserve(entry.target);
         }
     });
 });
+
 revealElements.forEach((element) => {
     element.classList.add("scroll-reveal");
     revealObserver.observe(element);
 });
 
+/* Clock, date and greeting */
 function updateDigitalClock() {
     const now = new Date();
 
@@ -606,6 +732,73 @@ function updateDigitalClock() {
 updateDigitalClock();
 setInterval(updateDigitalClock, 1000);
 
+/* Contact form */
+const CONTACT_API_URL =
+"https://script.google.com/macros/s/AKfycbyqr2iCmp6igaW9XsqQPfOfdzQgjxHdpc18Z9BFM7mlvoiqOQ3UGsSe8zw-yb7SbsJX4w/exec";
+
+const contactForm = document.getElementById("contactForm");
+const formStatus = document.getElementById("formStatus");
+const sendButton = document.getElementById("sendButton");
+
+contactForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    if (!contactForm.reportValidity()) return;
+
+    const formData = {
+        name: document.getElementById("contactName").value.trim(),
+        email: document.getElementById("contactEmail").value.trim(),
+        subject: document.getElementById("contactSubject").value.trim(),
+        message: document.getElementById("contactMessage").value.trim()
+    };
+
+    if (!formData.name || !formData.email ||
+        !formData.subject || !formData.message) {
+        formStatus.textContent =
+            currentLanguage === "en"
+            ? "Please complete all fields."
+            : "እባክዎ ሁሉንም ቦታዎች ይሙሉ።";
+        return;
+    }
+
+    sendButton.disabled = true;
+    sendButton.textContent =
+        currentLanguage === "en" ? "Sending..." : "በመላክ ላይ...";
+    formStatus.textContent =
+        currentLanguage === "en"
+        ? "Please wait..."
+        : "እባክዎ ይጠብቁ...";
+
+    try {
+        await fetch(CONTACT_API_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+                "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify(formData)
+        });
+
+        formStatus.textContent =
+            currentLanguage === "en"
+            ? "Request sent. Please check your email and Telegram to confirm delivery."
+            : "ጥያቄው ተልኳል። መድረሱን ለማረጋገጥ ኢሜይልዎን እና Telegram ይመልከቱ።";
+
+        contactForm.reset();
+
+    } catch (error) {
+        formStatus.textContent =
+            currentLanguage === "en"
+            ? "Could not send the message. Please try again."
+            : "መልዕክቱን መላክ አልተቻለም። እንደገና ይሞክሩ።";
+
+    } finally {
+        sendButton.disabled = false;
+        sendButton.textContent =
+            currentLanguage === "en" ? "Send Message" : "መልዕክት ላክ";
+    }
+});
 </script>
+
 </body>
 </html>
