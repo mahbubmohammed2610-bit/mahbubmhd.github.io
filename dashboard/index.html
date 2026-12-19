@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>MALLAK ESTATE | Admin</title>
+<link rel="stylesheet" href="assets/dashboard.css">
+</head>
+<body>
+
+<div id="login-screen" class="login-screen">
+  <div class="login-card">
+    <div class="brand-mark">M</div>
+    <p class="eyebrow">MALLAK ESTATE</p>
+    <h1>Admin Login</h1>
+    <p class="login-subtitle">Authorized administration access only.</p>
+
+    <form id="login-form">
+      <label>Email Address
+        <input id="email" type="email" autocomplete="username" required>
+      </label>
+      <label>Password
+        <input id="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button class="primary-btn" type="submit" id="login-button">Sign In</button>
+      <p id="login-message" class="form-message" role="status"></p>
+    </form>
+  </div>
+</div>
+
+<div id="dashboard-screen" class="layout hidden">
+  <aside class="sidebar">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">M</span>
+      <span>MALLAK <small>ESTATE</small></span>
+    </a>
+
+    <p class="menu-label">ADMIN WORKSPACE</p>
+    <nav>
+      <a href="#overview" data-section="overview" class="nav-link active">Overview</a>
+      <a href="#properties" data-section="properties" class="nav-link">Properties</a>
+      <a href="#reviews" data-section="reviews" class="nav-link">Listing Reviews</a>
+      <a href="#settings" data-section="settings" class="nav-link">Settings</a>
+    </nav>
+    <button id="logout-button" class="logout-btn">Log Out</button>
+    <a class="back-link" href="../index.html">← Back to Website</a>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">MALLAK ESTATE / CONTROL CENTER</p>
+        <h1 id="page-title">Overview</h1>
+      </div>
+      <span class="admin-chip">Admin Workspace</span>
+    </header>
+
+    <section id="overview" class="page-section">
+      <div class="welcome">
+        <div>
+          <p class="eyebrow">PROPERTY MANAGEMENT PLATFORM</p>
+          <h2>Manage properties.<br>Build opportunities.</h2>
+          <p>Welcome to your central administration workspace. Manage listings, agents and property operations in one place.</p>
+        </div>
+        <a class="primary-btn" href="#properties" data-section="properties">Manage Listings</a>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card"><span>Total Listings</span><strong id="total-count">—</strong></article>
+        <article class="stat-card"><span>Pending Reviews</span><strong id="pending-count">—</strong></article>
+        <article class="stat-card"><span>Approved Listings</span><strong id="approved-count">—</strong></article>
+      </div>
+
+      <div class="content-card">
+        <p class="eyebrow">SYSTEM STATUS</p>
+        <h3>Backend Connection</h3>
+        <p id="connection-status" class="notice">Checking connection...</p>
+      </div>
+    </section>
+
+    <section id="properties" class="page-section hidden">
+      <div class="content-card">
+        <p class="eyebrow">PROPERTY MANAGEMENT</p>
+        <h3>All Listings</h3>
+        <button class="primary-btn" id="refresh-listings">Refresh Listings</button>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Title</th><th>City</th><th>Price</th><th>Status</th></tr></thead>
+            <tbody id="listing-table"><tr><td colspan="5">Loading...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="page-section hidden">
+      <div class="content-card">
+        <p class="eyebrow">MODERATION</p>
+        <h3>Pending Listing Reviews</h3>
+        <div id="review-list" class="review-list">Loading...</div>
+      </div>
+    </section>
+
+    <section id="settings" class="page-section hidden">
+      <div class="content-card">
+        <p class="eyebrow">ACCOUNT</p>
+        <h3>Admin Settings</h3>
+        <p id="admin-email" class="notice"></p>
+        <p class="notice">Admin access is controlled by the backend allowlist.</p>
+      </div>
+    </section>
+
+    <footer>© 2026 MALLAK ESTATE · Admin Workspace</footer>
+  </main>
+</div>
+
+<script src="assets/dashboard.js"></script>
+</body>
+</html>
