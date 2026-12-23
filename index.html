@@ -62,10 +62,31 @@ section{max-width:1200px;margin:auto;padding:90px 22px}
 .contact-form textarea{min-height:145px;resize:vertical}
 .contact-form button{width:100%;font-size:16px}
 .form-status{text-align:center;margin-top:14px;color:#6ee5b0;overflow-wrap:anywhere}
+.service-detail{margin-top:25px;padding:28px;border:1px solid #294a67;border-radius:15px;background:#0d2037}
+.service-detail h3{color:#45b1ff;font-size:23px;margin-bottom:10px}
+.service-detail p{color:var(--muted);margin-bottom:15px}
+.detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.detail-item{background:#102944;border:1px solid #244967;border-radius:12px;padding:20px}
+.detail-item h3{color:#45b1ff;margin-bottom:8px}
+.detail-item p{color:var(--muted);font-size:14px}
+.detail-item a{display:inline-block;color:#36d89a;font-weight:bold;margin-top:12px}
+.account-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.account-note{color:#b9c8d9;font-size:13px;margin-top:18px}
 footer{text-align:center;padding:28px 15px;border-top:1px solid #203c56;color:#aabbd0;font-size:13px}
 footer strong{color:#40aaff}
-@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}nav{justify-content:center}.feature-grid{grid-template-columns:1fr}.feature-photo{min-height:260px}}
-@media(max-width:520px){.cards{grid-template-columns:1fr}nav ul{justify-content:center;gap:12px}nav a{font-size:12px}.hero{padding-top:180px}.agent-box,.contact-box{padding:23px 16px}}
+@media(max-width:850px){
+.cards{grid-template-columns:repeat(2,1fr)}
+nav{justify-content:center}
+.feature-grid{grid-template-columns:1fr}
+.feature-photo{min-height:260px}
+}
+@media(max-width:520px){
+.cards,.detail-grid{grid-template-columns:1fr}
+nav ul{justify-content:center;gap:12px}
+nav a{font-size:12px}
+.hero{padding-top:180px}
+.agent-box,.contact-box{padding:23px 16px}
+}
 </style>
 </head>
 
@@ -76,8 +97,9 @@ footer strong{color:#40aaff}
   <ul>
     <li><a href="#home" data-en="Home" data-am="መነሻ" data-or="Mana">Home</a></li>
     <li><a href="#services" data-en="Services" data-am="አገልግሎቶች" data-or="Tajaajila">Services</a></li>
-    <li><a href="#about" data-en="About" data-am="ስለ እኛ" data-or="Waa'ee">About</a></li>
+    <li><a href="#land" data-en="Land" data-am="መሬት" data-or="Lafa">Land</a></li>
     <li><a href="#agents" data-en="Agents" data-am="ወኪሎች" data-or="Ajeentota">Agents</a></li>
+    <li><a href="#account" data-en="Account" data-am="መለያ" data-or="Herrega">Account</a></li>
     <li><a href="#contact" data-en="Contact" data-am="አግኙን" data-or="Nu qunnamaa">Contact</a></li>
   </ul>
   <button class="lang-btn" id="languageButton" onclick="toggleLanguage()">አማርኛ</button>
@@ -97,6 +119,7 @@ footer strong{color:#40aaff}
   </div>
 </section>
 
+<!-- 1. BUY PROPERTY -->
 <section id="services">
   <h2 class="section-title" data-en="Explore MALLAK Services" data-am="የMALLAK አገልግሎቶችን ይመልከቱ" data-or="Tajaajiloota MALLAK ilaalaa">Explore MALLAK Services</h2>
   <p class="section-sub" data-en="One place for your property journey." data-am="ለንብረት ፍለጋዎ አንድ ቦታ።" data-or="Imala qabeenya keessaniif bakka tokko.">One place for your property journey.</p>
@@ -105,29 +128,72 @@ footer strong{color:#40aaff}
       <div class="symbol">⌂</div>
       <h3>BUY</h3>
       <p data-en="Explore houses, land and properties for sale." data-am="ለሽያጭ የቀረቡ ቤቶችን፣ መሬቶችን እና ንብረቶችን ይፈልጉ።" data-or="Manneen, lafa fi qabeenya gurgurtaaf dhiyaatan barbaadaa.">Explore houses, land and properties for sale.</p>
-      <a href="#contact" data-en="Ask about buying →" data-am="ስለ ግዢ ይጠይቁ →" data-or="Waa'ee bittaa gaafadhaa →">Ask about buying →</a>
+      <a href="#buy" data-en="Explore buying →" data-am="የግዢ አማራጮችን ይመልከቱ →" data-or="Filannoo bittaa ilaalaa →">Explore buying →</a>
     </article>
     <article class="card">
       <div class="symbol">↗</div>
       <h3>SELL</h3>
       <p data-en="Contact us to introduce your property to potential buyers." data-am="ንብረትዎን ለገዢዎች ለማቅረብ ያግኙን።" data-or="Qabeenya keessan bitattootaaf dhiyeessuuf nu qunnamaa.">Contact us to introduce your property to potential buyers.</p>
-      <a href="#contact" data-en="Ask about selling →" data-am="ስለ ሽያጭ ይጠይቁ →" data-or="Waa'ee gurgurtaa gaafadhaa →">Ask about selling →</a>
+      <a href="#sell" data-en="Sell your property →" data-am="ንብረትዎን ይሽጡ →" data-or="Qabeenya keessan gurguraa →">Sell your property →</a>
     </article>
     <article class="card">
       <div class="symbol">⌂</div>
       <h3>RENT</h3>
       <p data-en="Find rental property opportunities and contact our team." data-am="የኪራይ ንብረቶችን ይፈልጉና ቡድናችንን ያግኙ።" data-or="Qabeenya kiraa barbaadaa, garee keenya qunnamaa.">Find rental property opportunities and contact our team.</p>
-      <a href="#contact" data-en="Ask about renting →" data-am="ስለ ኪራይ ይጠይቁ →" data-or="Waa'ee kireeffannaa gaafadhaa →">Ask about renting →</a>
+      <a href="#rent" data-en="Explore rentals →" data-am="የኪራይ አማራጮችን ይመልከቱ →" data-or="Filannoo kiraa ilaalaa →">Explore rentals →</a>
     </article>
     <article class="card">
       <div class="symbol">◇</div>
       <h3>INVEST</h3>
       <p data-en="Discuss property opportunities and investment information with us." data-am="ስለ ንብረት እድሎች እና የኢንቨስትመንት መረጃ ያነጋግሩን።" data-or="Carraa qabeenyaa fi odeeffannoo invastimantii nu waliin mari'adhaa.">Discuss property opportunities and investment information with us.</p>
-      <a href="#contact" data-en="Ask about investing →" data-am="ስለ ኢንቨስትመንት ይጠይቁ →" data-or="Waa'ee invastimantii gaafadhaa →">Ask about investing →</a>
+      <a href="#extra" data-en="Explore opportunities →" data-am="እድሎችን ይመልከቱ →" data-or="Carraawwan ilaalaa →">Explore opportunities →</a>
     </article>
+  </div>
+
+  <div class="service-detail" id="buy">
+    <h3 data-en="1. Buy Property" data-am="1. ንብረት መግዛት" data-or="1. Qabeenya bituu">1. Buy Property</h3>
+    <p data-en="Explore houses, apartments and properties for sale. Contact MALLAK with the property type and location you are looking for." data-am="ለሽያጭ የቀረቡ ቤቶችን፣ አፓርታማዎችን እና ንብረቶችን ይፈልጉ። የሚፈልጉትን የንብረት አይነትና አካባቢ ለMALLAK ያሳውቁ።" data-or="Manneen, apartimantii fi qabeenya gurgurtaaf dhiyaatan barbaadaa. Gosa qabeenyaa fi bakka barbaaddan MALLAKtti himaa.">Explore houses, apartments and properties for sale. Contact MALLAK with the property type and location you are looking for.</p>
+    <a class="btn" href="#contact" data-en="Send a buying inquiry" data-am="የግዢ ጥያቄ ይላኩ" data-or="Gaaffii bittaa ergaa">Send a buying inquiry</a>
   </div>
 </section>
 
+<!-- 2. RENT PROPERTY -->
+<section id="rent">
+  <div class="service-detail">
+    <h3 data-en="2. Rent Property" data-am="2. ንብረት መከራየት" data-or="2. Qabeenya kireeffachuu">2. Rent Property</h3>
+    <p data-en="Looking for a house, apartment or commercial space to rent? Tell us your preferred location and requirements." data-am="ለመከራየት ቤት፣ አፓርታማ ወይም የንግድ ቦታ ይፈልጋሉ? የሚፈልጉትን አካባቢና መስፈርቶች ይንገሩን።" data-or="Mana, apartimantii ykn bakka daldalaa kireeffachuuf barbaadduu? Bakka fi ulaagaalee barbaaddan nutti himaa.">Looking for a house, apartment or commercial space to rent? Tell us your preferred location and requirements.</p>
+    <a class="btn" href="#contact" data-en="Send a rental inquiry" data-am="የኪራይ ጥያቄ ይላኩ" data-or="Gaaffii kiraa ergaa">Send a rental inquiry</a>
+  </div>
+</section>
+
+<!-- 3. SELL PROPERTY -->
+<section id="sell">
+  <div class="service-detail">
+    <h3 data-en="3. Sell Your Property" data-am="3. ንብረትዎን ይሽጡ" data-or="3. Qabeenya keessan gurguraa">3. Sell Your Property</h3>
+    <p data-en="Introduce your property to MALLAK. Share its type, location and details through our contact form. Our team can follow up." data-am="ንብረትዎን ለMALLAK ያስተዋውቁ። አይነቱን፣ አካባቢውንና ዝርዝሩን በContact Form ይላኩ። ቡድናችን ያነጋግርዎታል።" data-or="Qabeenya keessan MALLAKtti beeksisaa. Gosa, bakka fi ibsa isaa karaa Contact Form ergaa. Gareen keenya isin qunnama.">Introduce your property to MALLAK. Share its type, location and details through our contact form. Our team can follow up.</p>
+    <a class="btn" href="#contact" data-en="Submit property details" data-am="የንብረት መረጃ ይላኩ" data-or="Odeeffannoo qabeenyaa ergaa">Submit property details</a>
+  </div>
+</section>
+
+<!-- 4. LAND -->
+<section id="land">
+  <h2 class="section-title" data-en="4. Land Services" data-am="4. የመሬት አገልግሎቶች" data-or="4. Tajaajila Lafa">4. Land Services</h2>
+  <p class="section-sub" data-en="Explore land opportunities and send us your land requirements." data-am="የመሬት እድሎችን ይመልከቱና የሚፈልጉትን መረጃ ይላኩልን።" data-or="Carraa lafa ilaalaa, odeeffannoo barbaaddan nuuf ergaa.">Explore land opportunities and send us your land requirements.</p>
+  <div class="detail-grid">
+    <div class="detail-item">
+      <h3 data-en="Land for Sale" data-am="ለሽያጭ የቀረበ መሬት" data-or="Lafa gurgurtaaf dhiyaate">Land for Sale</h3>
+      <p data-en="Ask about available land and location details." data-am="ስላለው መሬትና አካባቢው መረጃ ይጠይቁ።" data-or="Waa'ee lafa jiru fi bakka isaa gaafadhaa.">Ask about available land and location details.</p>
+      <a href="#contact" data-en="Ask about land →" data-am="ስለ መሬት ይጠይቁ →" data-or="Waa'ee lafa gaafadhaa →">Ask about land →</a>
+    </div>
+    <div class="detail-item">
+      <h3 data-en="Land Listing" data-am="መሬት ለሽያጭ ማቅረብ" data-or="Lafa gurgurtaaf dhiyeessuu">Land Listing</h3>
+      <p data-en="Contact us to introduce land you want to sell." data-am="መሸጥ የሚፈልጉትን መሬት ለማቅረብ ያግኙን።" data-or="Lafa gurguruu barbaaddan dhiyeessuuf nu qunnamaa.">Contact us to introduce land you want to sell.</p>
+      <a href="#contact" data-en="Submit land details →" data-am="የመሬት መረጃ ይላኩ →" data-or="Odeeffannoo lafa ergaa →">Submit land details →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT - EXISTING CONTENT -->
 <section id="about">
   <div class="feature-grid">
     <div class="feature-photo" role="img" aria-label="Modern house"></div>
@@ -143,16 +209,75 @@ footer strong{color:#40aaff}
   </div>
 </section>
 
+<!-- 5. AGENTS -->
 <section id="agents">
-  <h2 class="section-title" data-en="MALLAK Agent Network" data-am="የMALLAK ወኪሎች አውታረ መረብ" data-or="Neetworkii Ajeentota MALLAK">MALLAK Agent Network</h2>
-  <p class="section-sub" data-en="Are you a property agent? Contact MALLAK to discuss joining our network. Agent accounts and secure access will be introduced after the backend is ready." data-am="የንብረት ወኪል ነዎት? ወደ አውታረ መረባችን ስለመቀላቀል ለመወያየት MALLAKን ያግኙ። የወኪል መለያና ደህንነቱ የተጠበቀ መግቢያ ከBackend ዝግጅት በኋላ ይጨመራሉ።" data-or="Ajeentii qabeenyaa dhaa? Neetworkii keenya keessatti makamuuf MALLAK qunnamaa. Herregni ajeentotaa fi seensi nageenya qabu erga backend qophaa'ee booda ni dabalama.">Are you a property agent? Contact MALLAK to discuss joining our network. Agent accounts and secure access will be introduced after the backend is ready.</p>
+  <h2 class="section-title" data-en="5. MALLAK Agent Network" data-am="5. የMALLAK ወኪሎች አውታረ መረብ" data-or="5. Neetworkii Ajeentota MALLAK">5. MALLAK Agent Network</h2>
+  <p class="section-sub" data-en="Find a property agent or contact MALLAK to discuss joining our network." data-am="የንብረት ወኪል ያግኙ ወይም ወደ አውታረ መረባችን ስለመቀላቀል ያነጋግሩን።" data-or="Ajeentii qabeenyaa barbaadaa ykn neetworkii keenya irratti makamuuf nu qunnamaa.">Find a property agent or contact MALLAK to discuss joining our network.</p>
   <div class="agent-box">
     <h3 data-en="Become a MALLAK Partner" data-am="የMALLAK አጋር ይሁኑ" data-or="Michuu MALLAK ta'aa">Become a MALLAK Partner</h3>
     <p data-en="Tell us about your property services and your location. Our team can follow up through the contact details you provide." data-am="ስለ ንብረት አገልግሎትዎ እና ስለ አካባቢዎ ይንገሩን። ቡድናችን በሚሰጡን የመገናኛ መረጃ ሊያነጋግርዎ ይችላል።" data-or="Tajaajila qabeenyaa fi bakka keessan nutti himaa. Gareen keenya odeeffannoo qunnamtii kennitan irratti isin qunnamuu danda'a.">Tell us about your property services and your location. Our team can follow up through the contact details you provide.</p>
-    <a class="btn" href="#contact" data-en="Apply through Contact" data-am="በContact ያመልክቱ" data-or="Contactiin iyyadhaa">Apply through Contact</a>
+    <a class="btn" href="#contact" data-en="Contact about agents" data-am="ስለ ወኪሎች ያነጋግሩ" data-or="Waa'ee ajeentotaa nu qunnamaa">Contact about agents</a>
   </div>
 </section>
 
+<!-- 6. USER ACCOUNT -->
+<section id="account">
+  <h2 class="section-title" data-en="6. User Account" data-am="6. የተጠቃሚ መለያ" data-or="6. Herrega Fayyadamaa">6. User Account</h2>
+  <p class="section-sub" data-en="A planned account area for customers and property owners." data-am="ለደንበኞችና ለንብረት ባለቤቶች የተዘጋጀ የመለያ ክፍል።" data-or="Kutaa herregaa maamiltootaa fi abbootii qabeenyaatiif qophaa'e.">A planned account area for customers and property owners.</p>
+  <div class="detail-grid">
+    <div class="detail-item">
+      <h3 data-en="Register" data-am="መመዝገብ" data-or="Galmaa'uu">Register</h3>
+      <p data-en="Create a customer account when registration is available." data-am="የምዝገባ አገልግሎቱ ሲዘጋጅ የደንበኛ መለያ ይፍጠሩ።" data-or="Yeroo galmeen qophaa'u herrega maamilaa uumaa.">Create a customer account when registration is available.</p>
+    </div>
+    <div class="detail-item">
+      <h3 data-en="Login" data-am="መግባት" data-or="Seenuu">Login</h3>
+      <p data-en="Secure account access will be connected to the MALLAK backend." data-am="ደህንነቱ የተጠበቀ የመለያ መግቢያ ከMALLAK Backend ጋር ይገናኛል።" data-or="Seensi herregaa nageenya qabu backend MALLAK waliin wal qunnama.">Secure account access will be connected to the MALLAK backend.</p>
+    </div>
+    <div class="detail-item">
+      <h3 data-en="My Properties" data-am="ንብረቶቼ" data-or="Qabeenya Koo">My Properties</h3>
+      <p data-en="Manage and review your submitted property listings." data-am="ያቀረቧቸውን የንብረት ማስታወቂያዎች ያስተዳድሩና ይመልከቱ።" data-or="Beeksisa qabeenyaa dhiyeessitan bulchaa fi ilaalaa.">Manage and review your submitted property listings.</p>
+    </div>
+    <div class="detail-item">
+      <h3 data-en="Account Support" data-am="የመለያ ድጋፍ" data-or="Deeggarsa Herregaa">Account Support</h3>
+      <p data-en="Contact our team if you need help with your account." data-am="በመለያዎ ላይ እገዛ ከፈለጉ ቡድናችንን ያግኙ።" data-or="Yoo herrega keessan irratti gargaarsa barbaaddan garee keenya qunnamaa.">Contact our team if you need help with your account.</p>
+    </div>
+  </div>
+  <div class="account-actions">
+    <a class="btn" href="#contact" data-en="Ask about registration" data-am="ስለ ምዝገባ ይጠይቁ" data-or="Waa'ee galmee gaafadhaa">Ask about registration</a>
+    <a class="btn-outline" href="#contact" data-en="Account support" data-am="የመለያ ድጋፍ" data-or="Deeggarsa herregaa">Account support</a>
+  </div>
+  <p class="account-note" data-en="Note: Registration, login and personal property management require the connected backend account system. These buttons currently direct you to contact MALLAK." data-am="ማስታወሻ፦ ምዝገባ፣ መግቢያ እና የግል ንብረት አስተዳደር ከBackend የመለያ ስርዓት ጋር መገናኘት ይፈልጋሉ። እነዚህ ቁልፎች አሁን ወደ Contact ይወስዳሉ።" data-or="Hubachiisa: Galmeen, seensi fi bulchiinsi qabeenyaa dhuunfaa sirna herregaa backend waliin wal qunnamuu barbaadu. Qabdoowwan kun amma gara Contact geessu.">Note: Registration, login and personal property management require the connected backend account system. These buttons currently direct you to contact MALLAK.</p>
+</section>
+
+<!-- 7. EXTRA SERVICES -->
+<section id="extra">
+  <h2 class="section-title" data-en="7. Extra Services" data-am="7. ተጨማሪ አገልግሎቶች" data-or="7. Tajaajiloota Dabalataa">7. Extra Services</h2>
+  <p class="section-sub" data-en="More information and support for your property journey." data-am="ለንብረት ጉዞዎ ተጨማሪ መረጃና ድጋፍ።" data-or="Odeeffannoo fi deeggarsa dabalataa imala qabeenya keessaniif.">More information and support for your property journey.</p>
+  <div class="detail-grid">
+    <div class="detail-item">
+      <h3 data-en="Property Valuation" data-am="የንብረት ግምት" data-or="Tilmaama Qabeenyaa">Property Valuation</h3>
+      <p data-en="Ask about factors that may affect the value of a property." data-am="የንብረትን ዋጋ ሊወስኑ ስለሚችሉ ሁኔታዎች ይጠይቁ።" data-or="Waa'ee wantoota gatii qabeenyaa irratti dhiibbaa geessisan gaafadhaa.">Ask about factors that may affect the value of a property.</p>
+      <a href="#contact" data-en="Request information →" data-am="መረጃ ይጠይቁ →" data-or="Odeeffannoo gaafadhaa →">Request information →</a>
+    </div>
+    <div class="detail-item">
+      <h3 data-en="Investment Information" data-am="የኢንቨስትመንት መረጃ" data-or="Odeeffannoo Invastimantii">Investment Information</h3>
+      <p data-en="Discuss real estate opportunities and research with our team." data-am="ስለ ሪል እስቴት እድሎችና ጥናት ከቡድናችን ጋር ይወያዩ።" data-or="Waa'ee carraa qabeenyaa fi qorannoo garee keenya waliin mari'adhaa.">Discuss real estate opportunities and research with our team.</p>
+      <a href="#contact" data-en="Ask for information →" data-am="መረጃ ይጠይቁ →" data-or="Odeeffannoo gaafadhaa →">Ask for information →</a>
+    </div>
+    <div class="detail-item">
+      <h3 data-en="Real Estate News" data-am="የሪል እስቴት ዜና" data-or="Oduu Qabeenyaa">Real Estate News</h3>
+      <p data-en="A place for future property market updates and announcements." data-am="ለወደፊት የንብረት ገበያ ዜናዎችና ማስታወቂያዎች የተዘጋጀ ክፍል።" data-or="Kutaa oduu gabaa qabeenyaa fi beeksisa gara fuula duraatiif qophaa'e.">A place for future property market updates and announcements.</p>
+      <a href="#contact" data-en="Contact for updates →" data-am="ለዝማኔ ያግኙን →" data-or="Odeeffannoo haaraaf nu qunnamaa →">Contact for updates →</a>
+    </div>
+    <div class="detail-item">
+      <h3 data-en="Customer Support" data-am="የደንበኛ ድጋፍ" data-or="Deeggarsa Maamilaa">Customer Support</h3>
+      <p data-en="Contact MALLAK for questions about our services." data-am="ስለ አገልግሎቶቻችን ጥያቄ ካለዎት MALLAKን ያግኙ።" data-or="Tajaajila keenya irratti gaaffii yoo qabaattan MALLAK qunnamaa.">Contact MALLAK for questions about our services.</p>
+      <a href="#contact" data-en="Get support →" data-am="ድጋፍ ያግኙ →" data-or="Deeggarsa argadhaa →">Get support →</a>
+    </div>
+  </div>
+</section>
+
+<!-- EXISTING CONTACT SECTION -->
 <section id="contact">
   <h2 class="section-title">
     <span data-en="Contact Me" data-am="አግኙን" data-or="Nu Qunnamaa">Contact Me</span>
@@ -254,3 +379,4 @@ contactForm.addEventListener("submit", async function(event) {
 </script>
 </body>
 </html>
+EOF
